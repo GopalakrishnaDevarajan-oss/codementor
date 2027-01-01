@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://accounts.google.com/gsi/client; connect-src 'self' https://generativelanguage.googleapis.com https://wandbox.org https://cdn.jsdelivr.net https://accounts.google.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; frame-src https://accounts.google.com; img-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>CodeMentor: tested Python and SQL answers</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="login" class="gate">
+  <div class="logo">&lt;/&gt;</div>
+  <h1>CodeMentor</h1>
+  <p>Ask in plain English. Get code that has been tested, explained simply, with a flow chart.</p>
+  <div id="gbtn"></div>
+  <p id="loginMsg" class="muted"></p>
+  <button id="demo" hidden>Try the demo (Google sign-in not set up yet)</button>
+</section>
+
+<section id="lock" class="gate" hidden>
+  <h2 id="lockTitle"></h2>
+  <p id="lockHelp" class="muted"></p>
+  <form id="lockForm">
+    <input id="pass" type="password" placeholder="Passphrase" minlength="10" required autocomplete="current-password">
+    <input id="pass2" type="password" placeholder="Type it again" autocomplete="new-password">
+    <button class="primary">Unlock</button>
+  </form>
+  <p id="lockMsg" class="error" role="alert"></p>
+  <button id="forgot" class="link">Forgot passphrase? Erase my data</button>
+  <button id="switch" class="link">Use another account</button>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <strong>&lt;/&gt; CodeMentor</strong><span class="spacer"></span>
+    <span id="who" class="muted"></span>
+    <button id="theme" aria-label="Light or dark">◐</button>
+    <button id="openSettings">Settings</button>
+    <button id="lockBtn">Lock</button>
+    <button id="logout">Sign out</button>
+  </header>
+  <aside>
+    <input id="search" type="search" placeholder="Search history">
+    <ul id="history"></ul>
+    <button id="export">Export notes</button>
+  </aside>
+  <main>
+    <nav id="modes"></nav>
+    <form id="ask">
+      <textarea id="q" rows="3" required maxlength="12000" aria-label="Your question"></textarea>
+      <div class="row">
+        <button type="button" id="mic">🎤 Speak</button>
+        <select id="level" aria-label="Explanation level">
+          <option value="child">Explain simply</option><option value="college">College level</option><option value="interview">Interview prep</option></select>
+        <span class="spacer"></span>
+        <button type="button" id="stop" hidden>Stop</button>
+        <button id="send" class="primary">Ask</button>
+      </div>
+    </form>
+    <p id="status" role="status"></p>
+    <article id="result"></article>
+  </main>
+</div>
+
+<dialog id="settings">
+  <h2>Settings</h2>
+  <p>Create a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. It is stored encrypted on this device.</p>
+  <p class="muted">Your questions and code are sent to Google. On the free tier Google may use them to improve its products, so do not paste private information.</p>
+  <div class="row"><input id="key" type="password" placeholder="Paste Gemini API key" autocomplete="off"><button id="saveKey" class="primary">Save key</button></div>
+  <p id="keyMsg" class="muted"></p>
+  <label>AI model <select id="model"></select></label>
+  <label>Keep history <select id="retention">
+    <option value="1">1 day</option><option value="7">7 days</option><option value="30">30 days</option><option value="90">90 days</option></select></label>
+  <div class="row"><button id="forgetKey">Remove key</button><button id="clear">Delete history</button><span class="spacer"></span>
+    <form method="dialog"><button>Close</button></form></div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
